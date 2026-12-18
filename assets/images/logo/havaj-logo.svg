@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 44" fill="none" role="img" aria-label="Havaj Gears">
+  <!-- Angular Combat Crest -->
+  <polygon points="4,6 13,6 13,18 25,18 25,6 34,6 34,38 25,38 25,25 13,25 13,38 4,38" fill="#F2F0EB" />
+  <polygon points="15,18 23,18 19,25" fill="#C51F32" />
+  <rect x="4" y="34" width="30" height="4" fill="#C51F32" />
+  <!-- Wordmark -->
+  <text x="46" y="29" fill="#F2F0EB" font-family="Inter, Arial, Helvetica, sans-serif" font-size="20" font-weight="600" letter-spacing="3.2">HAVAJ GEARS</text>
+</svg>

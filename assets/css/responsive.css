@@ -1,0 +1,247 @@
+/* ==========================================================================
+   HAVAJ GEARS — RESPONSIVE PROGRESSIVE ENHANCEMENT (MIN-WIDTH BREAKPOINTS)
+   Tested across 360px, 375px, 390px, 430px, 768px, 1024px, 1440px+
+   ========================================================================== */
+
+@media (min-width: 480px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+
+  .theme-toggle-suffix {
+    display: inline;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+  }
+
+  .purchase-buttons {
+    flex-direction: row;
+  }
+
+  .purchase-buttons .btn {
+    flex: 1;
+  }
+}
+
+@media (min-width: 640px) {
+  .collection-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .contact-form-row,
+  .contact-preset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2rem;
+    --header-height: 72px;
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+  }
+
+  .brand-link {
+    order: 0;
+    min-height: 44px;
+  }
+
+  .brand-logo {
+    width: 158px;
+    height: 29px;
+  }
+
+  .header-navbar {
+    order: 0;
+    flex-basis: auto;
+    justify-content: center;
+    gap: 2rem;
+    min-height: 44px;
+    border-top: none;
+  }
+
+  .nav-link {
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    padding-block: 0.5rem;
+  }
+
+  .header-actions {
+    order: 0;
+  }
+
+  .icon-btn-desktop {
+    display: inline-flex;
+  }
+
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  .hero-section {
+    min-height: min(82vh, 760px);
+    display: flex;
+    align-items: flex-end;
+    padding-top: 0;
+  }
+
+  .hero-media {
+    position: absolute;
+    top: var(--header-height);
+    right: 0;
+    bottom: 0;
+    left: 0;
+    aspect-ratio: auto;
+    min-height: 0;
+    max-height: none;
+    height: calc(100% - var(--header-height));
+  }
+
+  .hero-bg-image {
+    object-position: 60% 14%;
+  }
+
+  .hero-media-scrim {
+    background:
+      radial-gradient(
+        ellipse 74% 74% at 86% 74%,
+        rgba(242, 240, 235, 0.78) 0%,
+        rgba(242, 240, 235, 0.56) 52%,
+        rgba(242, 240, 235, 0.1) 84%,
+        rgba(242, 240, 235, 0) 100%
+      ),
+      linear-gradient(
+        275deg,
+        rgba(242, 240, 235, 0.7) 0%,
+        rgba(242, 240, 235, 0.44) 36%,
+        rgba(242, 240, 235, 0) 60%
+      );
+  }
+
+  :root[data-theme="black"] .hero-media-scrim {
+    background:
+      radial-gradient(
+        ellipse 74% 74% at 86% 74%,
+        rgba(9, 9, 9, 0.72) 0%,
+        rgba(9, 9, 9, 0.46) 54%,
+        rgba(9, 9, 9, 0.08) 85%,
+        rgba(9, 9, 9, 0) 100%
+      ),
+      linear-gradient(
+        275deg,
+        rgba(9, 9, 9, 0.64) 0%,
+        rgba(9, 9, 9, 0.36) 36%,
+        rgba(9, 9, 9, 0) 60%
+      );
+  }
+
+  .hero-content-wrap {
+    padding-block: 6.5rem 3.75rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero-content {
+    max-width: 500px;
+  }
+
+  .hero-description {
+    color: rgba(20, 20, 20, 0.92);
+  }
+
+  :root[data-theme="black"] .hero-description {
+    color: var(--text-muted);
+  }
+
+  .product-stage {
+    max-height: none;
+  }
+
+  .product-section {
+    padding-block: 5.5rem;
+  }
+
+  .collection-section {
+    padding-block: 5.5rem;
+  }
+
+  .statement-section {
+    padding-block: 7rem;
+  }
+
+  .contact-hero-section {
+    padding-block: calc(var(--header-height) + 4rem) 4rem;
+  }
+
+  .contact-main-section,
+  .contact-faq-section {
+    padding-block: 5rem;
+  }
+
+  .footer-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 2.5rem;
+  }
+
+  .hero-section {
+    min-height: min(86vh, 820px);
+    align-items: flex-end;
+  }
+
+  .hero-bg-image {
+    object-position: 54% 14%;
+  }
+
+  .hero-content-wrap {
+    padding-block: 7rem 4rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .contact-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .collection-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-section {
+    min-height: min(90vh, 880px);
+  }
+
+  .hero-content-wrap {
+    padding-block: 8rem 5.5rem;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Havaj Gears",
+  "description": "Havaj Gears — Premium tactical MMA equipment brand. Drop 001: Havaj Backpack available now. Built for the fight.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,108 @@
+/* ==========================================================================
+   HAVAJ GEARS — LIGHTWEIGHT MOTION & REVEAL ANIMATIONS
+   Uses compositor-only properties (transform, opacity). Respects reduced motion.
+   ========================================================================== */
+
+@keyframes introFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.65;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes introProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.intro-overlay.is-playing .intro-logo {
+  animation: introFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+}
+
+.intro-overlay.is-playing .intro-ambient-light {
+  animation: introGlow 2400ms ease-out 250ms forwards;
+}
+
+.intro-overlay.is-playing .intro-tagline {
+  animation: introFadeUp 600ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;
+}
+
+.intro-overlay.is-playing .intro-progress-bar {
+  animation: introProgress 2650ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+}
+
+/* Scroll-triggered section reveal — graceful by default, animated only when JS marks ready */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.js-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger upcoming cards subtly */
+.js-ready [data-reveal-delay="1"] {
+  transition-delay: 60ms;
+}
+.js-ready [data-reveal-delay="2"] {
+  transition-delay: 120ms;
+}
+.js-ready [data-reveal-delay="3"] {
+  transition-delay: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .intro-overlay.is-playing .intro-logo,
+  .intro-overlay.is-playing .intro-ambient-light,
+  .intro-overlay.is-playing .intro-tagline,
+  .intro-overlay.is-playing .intro-progress-bar {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .product-card,
+  .product-main-image,
+  .cart-drawer,
+  .mobile-menu-overlay {
+    transition: none;
+  }
+}
